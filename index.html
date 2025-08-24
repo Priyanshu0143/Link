@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>USA Logo Mixer</title>
+  <meta name="viewport" content="width=1280">
+  <style>
+    body {
+      background: linear-gradient(120deg, #e3e3e3 0%, #fafafa 100%);
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: #232323;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .container {
+      margin-top: 40px;
+      background: white;
+      border-radius: 18px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+      padding: 2.5em 2em 2em;
+      max-width: 520px;
+      width: 100%;
+    }
+    .logo-header {
+      text-align: center;
+      font-size: 2.3em;
+      font-weight: bold;
+      color: #263a5b;
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+    }
+    .image-upload {
+      margin-bottom: 20px;
+    }
+    .preview-container {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%; /* 16:9 */
+      background: #eee;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+      display: none;
+    }
+    .preview-img {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      left: 0; top: 0;
+    }
+    .play-btn {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(33, 133, 255, 0.73);
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 12px rgba(33,133,255,0.12);
+      display: none;
+      z-index: 2;
+      transition: background 0.2s;
+    }
+    .play-btn svg {
+      fill: white;
+      width: 40px;
+      height: 40px;
+    }
+    .input-group {
+      margin-bottom: 18px;
+      display: flex; flex-direction: column;
+    }
+    .input-group label {
+      font-size: 1em;
+      margin-bottom: 8px;
+    }
+    .input-group input {
+      padding: 10px 14px;
+      border-radius: 7px;
+      border: 1px solid #cfcfcf;
+      font-size: 1em;
+    }
+    .submit-btn {
+      background: #2178ff;
+      color: white;
+      font-size: 1.13em;
+      border: none;
+      border-radius: 7px;
+      padding: 12px 24px;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(33,133,255,0.09);
+      margin-top: 10px;
+      margin-bottom: 8px;
+      width: 100%;
+      letter-spacing: 0.4px;
+      transition: background 0.2s;
+    }
+    .submit-btn:hover {
+      background: #1648a2;
+    }
+    @media (max-width: 600px) {
+      .container { max-width: 96vw; padding: 1em 1em 2em; }
+      .logo-header { font-size: 1.3em; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="logo-header">USA Logo Mixer</div>
+    <form id="uploadForm">
+      <div class="image-upload input-group">
+        <label for="imgInput">USA image (16:9):</label>
+        <input type="file" accept="image/*" id="imgInput" required>
+      </div>
+      <div class="input-group" id="linkGroup">
+        <label for="linkInput">Add Link:</label>
+        <input type="url" id="linkInput" placeholder="https://example.com" required>
+      </div>
+      <button class="submit-btn" type="submit">Submit</button>
+    </form>
+    <div class="preview-container" id="previewContainer">
+      <img id="previewImg" class="preview-img"/>
+      <div class="play-btn" id="playBtn">
+        <!-- Play Icon SVG -->
+        <svg viewBox="0 0 48 48"><polygon points="17,13 17,35 35,24" /></svg>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const imgInput = document.getElementById('imgInput');
+    const linkInput = document.getElementById('linkInput');
+    const uploadForm = document.getElementById('uploadForm');
+    const previewContainer = document.getElementById('previewContainer');
+    const previewImg = document.getElementById('previewImg');
+    const playBtn = document.getElementById('playBtn');
+    const linkGroup = document.getElementById('linkGroup');
+
+    let linkUrl = "";
+
+    imgInput.addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (file && file.type.startsWith('image/')) {
+        const reader = new FileReader();
+        reader.onload = function(evt) {
+          previewImg.src = evt.target.result;
+          previewContainer.style.display = 'block';
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    uploadForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      if (!imgInput.files[0]) {
+        alert('Please select an image!');
+        return;
+      }
+      const link = linkInput.value;
+      if (!link) {
+        alert('Please add a link!');
+        return;
+      }
+      linkUrl = link;
+      playBtn.style.display = 'flex';
+      linkGroup.style.display = 'none';
+      uploadForm.querySelector('.submit-btn').style.display = 'none';
+    });
+
+    playBtn.addEventListener('click', function() {
+      if (linkUrl) {
+        window.open(linkUrl, '_blank');
+      }
+    });
+  </script>
+</body>
+</html>
